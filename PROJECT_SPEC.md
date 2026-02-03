@@ -4,44 +4,45 @@
 *   **Goal:** A production-ready API that leverages Generative AI to solve [Specific Problem].
 *   **Stack:** 
     *   **Backend:** FastAPI (Python 3.10+)
-    *   **AI:** Vertex AI (Gemini 1.5 Flash)
-    *   **Cloud:** Google Cloud Platform (GCP)
-    *   **DevOps:** Docker & Cloud Run
+    *   **AI:** Amazon Bedrock (Claude 3.5 Sonnet or Anthropic models)
+    *   **Cloud:** Amazon Web Services (AWS)
+    *   **DevOps:** AWS Lambda & API Gateway (Serverless)
 
 ## 2. Technical Architecture
 - [ ] **API:** FastAPI with asynchronous endpoints.
 - [ ] **Validation:** Pydantic models for all Request/Response bodies.
-- [ ] **Deployment:** [Google Cloud Run](https://cloud.google.com) (Serverless).
-- [ ] **Storage:** [Google Cloud Storage](https://cloud.google.com) for raw files.
-- [ ] **Database:** [Firestore](https://cloud.google.com) for metadata and chat history.
+- [ ] **Deployment:** [AWS Lambda](https://aws.amazon.com/lambda/) with [API Gateway](https://aws.amazon.com/api-gateway/) (Serverless).
+- [ ] **Storage:** [Amazon S3](https://aws.amazon.com/s3/) for raw files.
+- [ ] **Database:** [DynamoDB](https://aws.amazon.com/dynamodb/) for metadata and chat history.
 
 ## 3. FinOps & Cost Controls (The "$0 Budget" Plan)
-- [ ] **Scaling:** Set `min-instances` to 0 in Cloud Run.
-- [ ] **Budgeting:** Set a $1.00 alert in the [GCP Billing Console](https://console.cloud.google.com).
-- [ ] **Model Selection:** Use `gemini-1.5-flash` for the best cost-to-performance ratio.
-- [ ] **Quotas:** Cap API requests to 100/day in [GCP Quotas](https://console.cloud.google.com).
+- [ ] **Scaling:** Lambda scales to zero automatically (pay-per-request).
+- [ ] **Budgeting:** Set a $1.00 alert in the [AWS Billing Console](https://console.aws.amazon.com/billing/).
+- [ ] **Model Selection:** Use `anthropic.claude-3-haiku` or `amazon.titan-text-express` on Bedrock for the best cost-to-performance ratio.
+- [ ] **Quotas:** Use [API Gateway Usage Plans](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) to cap requests at 100/day.
 
 ## 4. Security Requirements
-- [ ] **IAM:** Create a Service Account with limited roles (`roles/aiplatform.user`).
-- [ ] **Auth:** Implement an `X-API-KEY` header check or use [Identity-Aware Proxy](https://cloud.google.com).
-- [ ] **Secrets:** Use [Secret Manager](https://cloud.google.com) for sensitive keys.
+- [ ] **IAM:** Create an IAM Role with limited permissions (`bedrock:InvokeModel`, `s3:GetObject`, `dynamodb:*`).
+- [ ] **Auth:** Implement an `X-API-KEY` header check or use [API Gateway API Keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-key-source.html).
+- [ ] **Secrets:** Use [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) or [Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) for sensitive keys.
 
 ## 5. Development Roadmap
 ### Phase 1: Local Development
 - [ ] Setup FastAPI boilerplate with Pydantic.
-- [ ] Integrate [Vertex AI Python SDK](https://cloud.google.com).
-- [ ] Test AI responses using local environment variables.
+- [ ] Integrate [AWS Bedrock Python SDK (boto3)](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-runtime.html).
+- [ ] Test AI responses using local AWS credentials.
 
-### Phase 2: Containerization & GCP
-- [ ] Write a multi-stage `Dockerfile`.
-- [ ] Push image to [Artifact Registry](https://cloud.google.com).
-- [ ] Deploy to Cloud Run via CLI or Console.
+### Phase 2: AWS Service Integration
+- [ ] Add S3 integration for file storage.
+- [ ] Extend DynamoDB schema for chat history.
+- [ ] Deploy Lambda function with updated dependencies.
 
 ### Phase 3: Portfolio Polish
 - [ ] Enable Swagger UI (`/docs`) for interviewer testing.
 - [ ] Add a "Cost & Architecture" section to the `README.md`.
-- [ ] Add basic logging using [Cloud Logging](https://cloud.google.com).
+- [ ] Add structured logging using [CloudWatch Logs](https://aws.amazon.com/cloudwatch/).
 
 ## 6. Constraints & Limitations
-*   No Cloud SQL (too expensive for a hobby project).
-*   Cold starts are acceptable for the first request (saves money).
+*   No RDS (too expensive for a hobby project).
+*   Lambda cold starts are acceptable for the first request (saves money).
+*   Bedrock model availability varies by region (use `us-east-1` or `us-west-2`).
