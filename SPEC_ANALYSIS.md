@@ -61,7 +61,7 @@ The repository has a solid FastAPI foundation and is already deployed on AWS inf
 #### 1. Amazon Bedrock Integration
 - **Status:** ❌ **MISSING**
 - **Current:** No AI/ML integration
-- **Target:** Amazon Bedrock with Claude 3.5 Haiku or Titan models
+- **Target:** Amazon Bedrock with Claude 3 Haiku or Titan models
 - **Required Actions:**
   - Enable Amazon Bedrock in AWS Console (us-east-1 or us-west-2)
   - Add IAM permissions for `bedrock:InvokeModel` to Lambda role
@@ -259,13 +259,13 @@ The user asked: "Does AWS have feature parity for the spec I uploaded?"
 - **No migration needed** - infrastructure already deployed
 - **boto3 already in dependencies** - no new SDKs required
 - **Lower complexity** - extend existing resources vs. rebuild
-- **Bedrock models** - Claude 3.5 Haiku is comparable to Gemini Flash in cost/performance
+- **Bedrock models** - Claude 3 Haiku is comparable to Gemini Flash in cost/performance
 - **Lambda cold starts** - already acceptable per spec constraints
 
 **Note on Bedrock:** 
 - Must enable Bedrock and request model access in AWS Console
 - Available in `us-east-1`, `us-west-2`, `eu-central-1`, etc.
-- Claude 3.5 Haiku: ~$0.25 per 1M input tokens (similar to Gemini Flash)
+- Claude 3 Haiku: ~$0.25 per 1M input tokens (similar to Gemini Flash)
 - Titan Text Express: ~$0.20 per 1M tokens (even cheaper)
 
 ---

@@ -4,7 +4,7 @@
 *   **Goal:** A production-ready API that leverages Generative AI to solve [Specific Problem].
 *   **Stack:** 
     *   **Backend:** FastAPI (Python 3.10+)
-    *   **AI:** Amazon Bedrock (Claude 3.5 Sonnet or Anthropic models)
+    *   **AI:** Amazon Bedrock (Claude 3 Haiku or Amazon Titan models)
     *   **Cloud:** Amazon Web Services (AWS)
     *   **DevOps:** AWS Lambda & API Gateway (Serverless)
 
